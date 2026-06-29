@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+
+<html dir="rtl" lang="fa">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>دستیار هوشمند طلا و ارز</title>
-<meta name="theme-color" content="#f59e0b">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="دستیار طلا و ارز">
-<meta name="application-name" content="دستیار طلا و ارز">
-<meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="/gold-currency-trading-assistant/manifest.json">
-<link rel="apple-touch-icon" href="/gold-currency-trading-assistant/icon-192.png">
-<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+<meta content="#f59e0b" name="theme-color"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="دستیار طلا و ارز" name="apple-mobile-web-app-title"/>
+<meta content="دستیار طلا و ارز" name="application-name"/>
+<meta content="telephone=no" name="format-detection"/>
+<link href="/gold-currency-trading-assistant/manifest.json" rel="manifest"/>
+<link href="/gold-currency-trading-assistant/icon-192.png" rel="apple-touch-icon"/>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -77,10 +78,44 @@ body { font-family: 'Vazirmatn', sans-serif; }
 .btn-danger:active { transform: scale(0.98); }
 .btn-link { background: transparent; border: none; color: #ef4444; text-decoration: underline; cursor: pointer; font-size: 13px; font-family: inherit; padding: 0; }
 .btn-link:hover { color: #b91c1c; }
+
+/* اضافه شده برای پشتیبانی اسکرول‌بار در فایرفاکس */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+html.dark {
+  scrollbar-color: #475569 transparent;
+}
+/* اضافه شده برای افزایش منطقه لمس دکمه‌های کوچک در موبایل */
+.touch-target-expand {
+  position: relative;
+}
+.touch-target-expand::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  bottom: -8px;
+  left: -8px;
+}
+
+/* اضافه شده برای رفع مشکل بریده شدن تول‌تیپ‌ها */
+#analysisSection .card-hover:hover, 
+#analysisSection .bg-white.dark\:bg-gray-800.rounded-xl:hover {
+  z-index: 50;
+}
+.tooltip-box {
+  z-index: 9999 !important;
+}
+/* رفع مشکل خطوط قبل (before) که در صورت visible شدن overflow بیرون می‌زنند */
+#analysisSection .card-hover::before,
+#analysisSection .bg-white.dark\:bg-gray-800.rounded-2xl::before {
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+}
 </style>
-
 <!-- GitHub Pages deployment note: place this app at https://<username>.github.io/gold-currency-trading-assistant/ -->
-
 <style id="modern-dashboard-v2-theme">
 :root{
   --md-bg1:#f8fafc;
@@ -162,7 +197,7 @@ main > section,
 #analysisSection .card-hover,
 #analysisSection .bg-white.dark\:bg-gray-800.rounded-2xl{
   position:relative;
-  overflow:hidden;
+  overflow:visible;
 }
 main > section::before,
 #analysisSection > div > div.bg-white::before,
@@ -347,550 +382,767 @@ footer{padding-top:1.25rem!important; opacity:.92}
   #analysisSection .text-2xl.font-bold,#confidencePercent{font-size:1.45rem!important}
 }
 </style>
-
 </head>
 <body class="bg-gradient-to-br from-slate-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 text-gray-800 dark:text-gray-100 min-h-screen font-vazir transition-colors duration-300">
-
 <div id="toast"></div>
-
 <header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur border-b border-gray-200/50 dark:border-gray-700/50">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-amber-500/20">ط</div>
-            <div>
-                <h1 class="font-bold text-lg leading-tight">دستیار هوشمند طلا و ارز</h1>
-                <p class="text-xs text-gray-500 dark:text-gray-400">برآورد قیمت، تحلیل حباب و سیگنال خرید/فروش</p>
-            </div>
-        </div>
-        <div class="flex items-center gap-2">
-            <button onclick="toggleTheme()" class="btn-icon" title="تغییر تم" type="button">
-                <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 24.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-            </button>
-        </div>
-    </div>
+<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-yellow-600 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-amber-500/20">ط</div>
+<div>
+<h1 class="font-bold text-lg leading-tight">دستیار هوشمند طلا و ارز</h1>
+<p class="text-xs text-gray-500 dark:text-gray-400">برآورد قیمت، تحلیل حباب و سیگنال خرید/فروش</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="btn-icon" onclick="toggleTheme()" title="تغییر تم" type="button">
+<svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20.354 24.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
 </header>
-
 <main class="max-w-6xl mx-auto px-4 py-6 space-y-8">
-
 <!-- Price Source Links -->
-<section class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200/80 dark:border-gray-700 p-4 fade-in shadow-lg shadow-amber-500/5">
-    <div class="flex flex-wrap items-center gap-3 justify-between">
-        <div class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-300">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
-            منابع قیمت زنده:
-        </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="https://bonbast.com/" target="_blank" rel="noopener" class="price-link bg-gradient-to-r from-blue-50 to-sky-50 text-blue-700 dark:from-blue-900/30 dark:to-sky-900/20 dark:text-blue-200 hover:bg-blue-100 dark:hover:bg-blue-900/50 border border-blue-100 dark:border-blue-800 ring-1 ring-blue-500/10">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                بن‌بست
-            </a>
-            <a href="https://hiemarat.com/" target="_blank" rel="noopener" class="price-link bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-700 dark:from-emerald-900/30 dark:to-teal-900/20 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 border border-emerald-100 dark:border-emerald-800 ring-1 ring-emerald-500/10">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                حیمرات
-            </a>
-            <a href="https://servatmandi.com/" target="_blank" rel="noopener" class="price-link bg-gradient-to-r from-purple-50 to-fuchsia-50 text-purple-700 dark:from-purple-900/30 dark:to-fuchsia-900/20 dark:text-purple-200 hover:bg-purple-100 dark:hover:bg-purple-900/50 border border-purple-100 dark:border-purple-800 ring-1 ring-purple-500/10">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                سروت‌مندی
-            </a>
-        </div>
-        <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3">
-            <div id="customSourceForm" class="md:col-span-2 input-card rounded-lg border border-gray-200 dark:border-gray-600 p-3 bg-gradient-to-br from-gray-50 to-white dark:from-gray-700/50 dark:to-gray-800/40">
-                <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">افزودن منبع قیمت دلخواه</label>
-                <input id="customSourceUrl" type="url" placeholder="https://example.com/prices" class="w-full px-3 py-2 bg-transparent outline-none text-sm font-medium rounded-md border border-gray-200 dark:border-gray-600 focus:border-amber-500">
-                <input id="customSourceLabel" type="text" placeholder="نام منبع (مثلاً: منبع جدید)" class="w-full mt-2 px-3 py-2 bg-transparent outline-none text-sm font-medium rounded-md border border-gray-200 dark:border-gray-600 focus:border-amber-500">
-            </div>
-            <div class="flex items-end">
-                <button id="addCustomSourceBtn" type="button" onclick="addCustomPriceSource()" class="w-full px-4 py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg text-sm font-bold transition-all duration-200 shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/25 active:scale-[0.98]">افزودن منبع</button>
-            </div>
-        </div>
-        <div id="customSourcesList" class="mt-3 flex flex-wrap gap-2"></div>
-    </div>
+<section class="bg-white/90 dark:bg-gray-800/90 rounded-2xl border border-gray-200/80 dark:border-gray-700/80 p-5 backdrop-blur-xl shadow-lg shadow-amber-500/5 hover:shadow-xl transition-all duration-300">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 dark:border-gray-700/50 pb-4 mb-4">
+<!-- Header & Default Sources -->
+<div class="flex flex-col sm:flex-row sm:items-center gap-4">
+<div class="flex items-center gap-2 text-base font-bold text-gray-800 dark:text-gray-100">
+<div class="p-2 bg-amber-100 dark:bg-amber-900/30 rounded-lg text-amber-600 dark:text-amber-400">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span>منابع قیمت زنده</span>
+</div>
+<div class="hidden sm:block w-px h-6 bg-gray-200 dark:bg-gray-700"></div>
+<!-- Beautiful Source Pills -->
+<div class="flex flex-wrap gap-2">
+<a class="group flex items-center gap-1.5 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/20 dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-xs font-semibold transition-all border border-blue-200/50 dark:border-blue-800/50 hover:shadow-sm" href="https://bonbast.com/" rel="noopener" target="_blank">
+                    بن‌بست
+                    <svg class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+<a class="group flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:hover:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-semibold transition-all border border-emerald-200/50 dark:border-emerald-800/50 hover:shadow-sm" href="https://hiemarat.com/" rel="noopener" target="_blank">
+                    حیمرات
+                    <svg class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+<a class="group flex items-center gap-1.5 px-3 py-1.5 bg-purple-50 hover:bg-purple-100 dark:bg-purple-900/20 dark:hover:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-xs font-semibold transition-all border border-purple-200/50 dark:border-purple-800/50 hover:shadow-sm" href="https://servatmandi.com/" rel="noopener" target="_blank">
+                    سروت‌مندی
+                    <svg class="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+<!-- Toggle Button for Custom Source -->
+<button aria-label="تغییر وضعیت نمایش افزودن منبع" class="text-sm font-medium text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 flex items-center gap-1 transition-colors px-2 py-1 rounded-md hover:bg-amber-50 dark:hover:bg-amber-900/20 touch-target-expand" onclick="document.getElementById('customSourceWrapper').classList.toggle('hidden')" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            منبع دلخواه
+        </button>
+</div>
+<!-- Hidden by default Custom Source Form Wrapper -->
+<div class="hidden mt-4 animate-[fadeIn_0.3s_ease-out]" id="customSourceWrapper">
+<div class="bg-gray-50/50 dark:bg-gray-800/50 rounded-xl p-4 border border-gray-100 dark:border-gray-700/50">
+<div class="flex flex-col md:flex-row gap-3" id="customSourceForm">
+<div class="flex-1">
+<label class="sr-only" for="customSourceUrl">آدرس منبع (URL)</label>
+<div class="relative">
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<input class="w-full pl-3 pr-10 py-2.5 bg-white dark:bg-gray-900 outline-none text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all placeholder-gray-400" id="customSourceUrl" placeholder="https://example.com/prices" type="url"/>
+</div>
+</div>
+<div class="flex-1 md:max-w-xs">
+<label class="sr-only" for="customSourceLabel">نام منبع</label>
+<div class="relative">
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+<svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<input class="w-full pl-3 pr-10 py-2.5 bg-white dark:bg-gray-900 outline-none text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-600 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all placeholder-gray-400" id="customSourceLabel" placeholder="نام منبع (مثلاً: منبع جدید)" type="text"/>
+</div>
+</div>
+<button class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-sm font-bold transition-all shadow-md shadow-amber-500/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap flex items-center justify-center gap-2" id="addCustomSourceBtn" onclick="addCustomPriceSource()" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    ثبت
+                </button>
+</div>
+</div>
+</div>
+<!-- Rendered Custom Sources will appear here -->
+<div class="mt-4 flex flex-wrap gap-2 empty:hidden" id="customSourcesList"></div>
 </section>
-
 <!-- Input Panel -->
 <section class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 fade-in">
-    <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center justify-between w-full">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center justify-between w-full">
 <div class="flex items-center">
 <h2 class="font-bold text-lg flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             قیمت‌های امروز را وارد کنید
         </h2>
 </div>
-
-            <button id="smartPasteBtn" type="button" class="ml-4 flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium rounded-lg transition-colors shadow-md shadow-emerald-500/20 z-50">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+<button class="ml-4 flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium rounded-lg transition-colors shadow-md shadow-emerald-500/20 z-50" id="smartPasteBtn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                 جایگذاری هوشمند قیمت‌ها
             </button>
-
 </div>
-        <div class="flex items-center gap-2">
-            <span id="currentDateDisplay" class="timestamp-badge"></span>
-            <button onclick="resetInputs()" class="btn-link" type="button">پاک کردن</button>
-        </div>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت سکه تمام (تومان)</label>
-            <input type="number" id="coinPrice" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="45000000">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت طلای ۱۸ عیار (تومان/گرم)</label>
-            <input type="number" id="gold18Price" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="4200000">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت دلار (تومان)</label>
-            <input type="number" id="usdPrice" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="85000">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت اونس جهانی (دلار)</label>
-            <input type="number" id="ouncePrice" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="2400">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت درهم (تومان)</label>
-            <input type="number" id="dirhamPrice" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="23200">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت مثقال (تومان)</label>
-            <input type="number" id="mithqalPrice" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="19500000">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">قیمت طلای ۱۸ امارات (درهم)</label>
-            <input type="number" id="gold18UAE" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="245">
-        </div>
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">وزن طلای ۱۸ (گرم) — اختیاری</label>
-            <input type="number" id="weightGold" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="برای طلای ساخت">
-        </div>
-    </div>
-    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
-            <label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1">تغییر FZAR (درصد)</label>
-            <input type="number" step="0.01" id="fzarChange" class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold" placeholder="1.8">
-            <p class="text-xs text-gray-500 px-1 mt-1">تغییرات صبح ۹ تا ۱۰</p>
-        </div>
-        <div class="flex items-end gap-2">
-            <button onclick="calculateAll()" class="btn-primary flex-1 justify-center" type="button">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+<div class="flex items-center gap-2">
+<span class="timestamp-badge" id="currentDateDisplay"></span>
+<button class="btn-link" onclick="resetInputs()" type="button">پاک کردن</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="coinPrice">قیمت سکه تمام (تومان)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="coinPrice" inputmode="decimal" pattern="[0-9]*" placeholder="45000000" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="gold18Price">قیمت طلای ۱۸ عیار (تومان/گرم)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="gold18Price" inputmode="decimal" pattern="[0-9]*" placeholder="4200000" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="usdPrice">قیمت دلار (تومان)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="usdPrice" inputmode="decimal" pattern="[0-9]*" placeholder="85000" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="ouncePrice">قیمت اونس جهانی (دلار)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="ouncePrice" inputmode="decimal" pattern="[0-9]*" placeholder="2400" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="dirhamPrice">قیمت درهم (تومان)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="dirhamPrice" inputmode="decimal" pattern="[0-9]*" placeholder="23200" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="mithqalPrice">قیمت مثقال (تومان)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="mithqalPrice" inputmode="decimal" pattern="[0-9]*" placeholder="19500000" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="gold18UAE">قیمت طلای ۱۸ امارات (درهم)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="gold18UAE" inputmode="decimal" pattern="[0-9]*" placeholder="245" type="number"/>
+</div>
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="weightGold">وزن طلای ۱۸ (گرم) — اختیاری</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="weightGold" inputmode="decimal" pattern="[0-9]*" placeholder="برای طلای ساخت" type="number"/>
+</div>
+</div>
+<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="input-card rounded-lg border border-gray-200 dark:border-gray-600 p-2 bg-gray-50/50 dark:bg-gray-700/50">
+<label class="block text-xs text-gray-500 dark:text-gray-400 mb-1 px-1" for="fzarChange">تغییر FZAR (درصد)</label>
+<input class="w-full px-2 py-1.5 bg-transparent outline-none text-sm font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none focus:border-amber-500 transition-shadow" id="fzarChange" inputmode="decimal" pattern="[0-9]*" placeholder="1.8" step="0.01" type="number"/>
+<p class="text-xs text-gray-500 px-1 mt-1">تغییرات صبح ۹ تا ۱۰</p>
+</div>
+<div class="flex items-end gap-2">
+<button class="btn-primary flex-1 justify-center" onclick="calculateAll()" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                 محاسبه و تحلیل
             </button>
-            <button onclick="exportToExcel()" id="btnExportExcel" class="btn-secondary" title="ذخیره نتایج در اکسل" type="button" disabled>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+<button class="btn-secondary" disabled="" id="btnExportExcel" onclick="exportToExcel()" title="ذخیره نتایج در اکسل" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                 خروجی اکسل
             </button>
-        </div>
-    </div>
+</div>
+</div>
 </section>
-
 <!-- Analysis Dashboard -->
-<section id="analysisSection" class="hidden space-y-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="md:col-span-2 bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-6 shadow-xl relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-400"></div>
-            <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-3">
-                    <h3 class="font-bold text-lg">نتیجه تحلیل</h3>
-                    <span id="analysisTimestamp" class="timestamp-badge text-white/70"></span>
-                </div>
-                <span id="riskBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 backdrop-blur">ریسک: -</span>
+<section class="hidden space-y-6" id="analysisSection">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="md:col-span-2 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white rounded-2xl shadow-2xl relative overflow-visible p-5 sm:p-7 border border-gray-700/50">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-400 via-emerald-500 to-rose-500 rounded-t-2xl"></div>
+<div class="flex items-center justify-between mb-5">
+<div class="flex items-center gap-3">
+<h3 class="font-bold text-lg flex items-center gap-2">
+<svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                نتیجه و استراتژی
+            </h3>
+<span class="timestamp-badge bg-white/10 text-white/80 border border-white/5 px-2 py-0.5" id="analysisTimestamp"></span>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 border border-white/20 backdrop-blur" id="riskBadge">
+            ریسک: -
+        </span>
+</div>
+<!-- Main Signal -->
+<div class="flex items-center gap-5 mb-6 bg-white/5 p-4 rounded-xl border border-white/5">
+<div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/20 to-white/5 flex items-center justify-center text-3xl shadow-inner border border-white/10 relative" id="finalSignalIcon">
+            ⏳
+            <!-- Pulse effect for live signal -->
+<span class="absolute -right-1 -top-1 flex h-3 w-3 hidden" id="signalPulse">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+</span>
+</div>
+<div>
+<div class="text-3xl font-black tracking-tight" id="finalSignalText">
+                در انتظار داده‌ها
             </div>
-            <div class="flex items-center gap-4 mb-3">
-                <div id="finalSignalIcon" class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shadow-inner">⏳</div>
-                <div>
-                    <div id="finalSignalText" class="text-2xl font-bold">در انتظار محاسبه</div>
-                    <div id="confidenceText" class="text-sm text-gray-300 mt-1">اطمینان: -</div>
-                </div>
+<div class="text-sm font-medium text-gray-400 mt-1 flex items-center gap-2" id="confidenceText">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                اطمینان: -
             </div>
-            <p id="reasoningText" class="text-sm text-gray-300 leading-relaxed bg-white/5 rounded-lg p-3">داده‌ها را وارد کنید تا تحلیل انجام شود.</p>
-            <div class="mt-4 flex items-center gap-2 flex-wrap">
-                <button onclick="saveToHistory()" class="btn-secondary text-sm" type="button">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
-                    ذخیره در تاریخچه
-                </button>
-                <button onclick="exportToExcel()" class="btn-secondary text-sm" type="button">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                    دانلود CSV
-                </button>
-            </div>
-        </div>
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 flex flex-col justify-center items-center text-center shadow-md">
-            <h3 class="font-bold text-gray-700 dark:text-gray-300 mb-3">میزان اطمینان</h3>
-            <div class="relative w-32 h-32">
-                <svg class="w-full h-full transform -rotate-90">
-                    <circle cx="64" cy="64" r="56" stroke="currentColor" stroke-width="12" fill="none" class="text-gray-200 dark:text-gray-700"></circle>
-                    <circle id="confidenceCircle" cx="64" cy="64" r="56" stroke="currentColor" stroke-width="12" fill="none" stroke-dasharray="351.86" stroke-dashoffset="351.86" stroke-linecap="round" class="text-amber-500 transition-all duration-1000"></circle>
-                </svg>
-                <div class="absolute inset-0 flex items-center justify-center">
-                    <span id="confidencePercent" class="text-2xl font-bold text-gray-800 dark:text-white">0%</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div>
-        <h2 class="font-bold text-lg mb-4 flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+</div>
+</div>
+<!-- Detailed Breakdown -->
+<div class="space-y-3 mb-6">
+<!-- Reasoning -->
+<div class="bg-gray-800/80 rounded-xl p-4 border border-gray-700/50">
+<h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                وضعیت فعلی بازار
+            </h4>
+<p class="text-sm text-gray-200 leading-relaxed font-medium" id="reasoningText">
+                اطلاعات قیمت را در فرم بالا وارد کرده و روی دکمه محاسبه کلیک کنید.
+            </p>
+</div>
+<!-- Action Plan (What to do) -->
+<div class="bg-amber-500/10 rounded-xl p-4 border border-amber-500/20 relative overflow-hidden hidden" id="actionPlanContainer">
+<div class="absolute top-0 right-0 w-1 h-full bg-amber-500 rounded-r-xl" id="actionPlanBarColor"></div>
+<h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 flex items-center gap-1.5" id="actionPlanTitleColor">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                چه باید کرد؟ (استراتژی پیشنهادی)
+            </h4>
+<p class="text-sm text-gray-100 leading-relaxed font-bold" id="actionPlanText">
+                در حال پردازش سیگنال عملیاتی...
+            </p>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-2 flex items-center gap-3 flex-wrap border-t border-gray-700/50 pt-4">
+<button class="btn-primary bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-blue-500/20 text-sm py-2" onclick="saveToHistory()" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            ذخیره در تاریخچه
+        </button>
+<button class="btn-secondary bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 shadow-emerald-500/20 text-sm py-2" onclick="exportToExcel()" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            دانلود خروجی Excel
+        </button>
+</div>
+</div>
+<div class="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 flex flex-col justify-center items-center text-center shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 card-hover group relative">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/0 to-cyan-500/0 group-hover:from-blue-500/5 group-hover:to-cyan-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="w-full flex justify-between items-start absolute top-4 left-0 px-4">
+<div class="info-tooltip group/tooltip relative z-20">
+<button aria-label="راهنمای اطمینان" class="text-gray-400 hover:text-blue-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute top-full mt-2 right-0 w-56 md:w-64 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -top-1.5 right-2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-t border-l border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-2">
+<strong class="text-blue-400 block mb-1 text-[11px] uppercase tracking-wider">میزان اطمینان (Confidence) چیست؟</strong>
+                    این درصد نشان می‌دهد که الگوریتم چقدر به سیگنال ارائه‌شده (خرید/فروش) مطمئن است.
+                    <br/><br/>
+                    هرچه پارامترهای بیشتری (حباب سکه، ارزش ذاتی، تفاوت با امارات و ...) هم‌سو باشند و سیگنال مشابهی بدهند، این درصد به ۱۰۰ نزدیک‌تر می‌شود. 
+                    <br/><br/>
+<span class="text-amber-400">⚠️ درصدهای زیر ۵۰ نشان‌دهنده بازار پرریسک و متناقض است.</span>
+</div>
+</div>
+</div>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-3 z-10">
+        میزان اطمینان الگوریتم
+    </h3>
+<div class="relative w-28 h-28 z-10 my-2">
+<svg class="w-full h-full transform -rotate-90 drop-shadow-md" viewbox="0 0 24 24">
+<circle class="text-gray-100 dark:text-gray-700" cx="12" cy="12" fill="none" r="10" stroke="currentColor" stroke-width="2.5"></circle>
+<circle class="text-blue-500 transition-all duration-1000 ease-out" cx="12" cy="12" fill="none" id="confidenceCircle" r="10" stroke="currentColor" stroke-dasharray="62.83" stroke-dashoffset="62.83" stroke-linecap="round" stroke-width="2.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center mt-1">
+<span class="text-2xl font-black text-gray-800 dark:text-white tracking-tighter" id="confidencePercent">0%</span>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h2 class="font-bold text-lg mb-4 flex items-center gap-2">
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             کارت‌های تحلیلی
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-            <!-- Coin Bubble -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">حباب سکه</span>
-                    <div class="flex items-center gap-2">
-                        <span id="coinBubbleBadge" class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">-</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> نشان می‌دهد قیمت سکه نسبت به طلای خام چقدر گران یا ارزان است.
-                                <br><strong>فرمول:</strong>
-                                <span class="tooltip-formula">قیمت سکه / قیمت طلای ۱۸</span>
-                                <br><strong>چطور بخوانیم:</strong>
-                                <br>• کمتر از ۹.۵ = سکه ارزان است (فرصت خرید)
-                                <br>• بین ۹.۵ تا ۱۱.۵ = حباب نرمال
-                                <br>• بیشتر از ۱۱.۵ = سکه گران است (هشدار)
-                            </div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    حباب سکه
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400" id="coinBubbleBadge">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای حباب سکه" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> نشان می‌دهد قیمت سکه نسبت به طلای خام چقدر گران یا ارزان است.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">قیمت سکه / قیمت طلای ۱۸</span>
+<br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">چطور بخوانیم:</strong>
+<br/>• کمتر از ۹.۵ = سکه ارزان است (فرصت خرید)
+                                <br/>• بین ۹.۵ تا ۱۱.۵ = حباب نرمال
+                                <br/>• بیشتر از ۱۱.۵ = سکه گران است (هشدار)
+                            
                         </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="coinBubbleValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400" id="coinBubbleDesc">نسبت قیمت سکه به طلای ۱۸</div>
-                <div class="mt-3 h-1.5 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <div id="coinBubbleBar" class="h-full bg-gray-400 rounded-full transition-all duration-500" style="width:0%"></div>
-                </div>
-                <div class="flex justify-between text-xs text-gray-500 mt-1">
-                    <span>ارزان (&lt;9.5)</span>
-                    <span>متعادل</span>
-                    <span>گران (&gt;11.5)</span>
-                </div>
-            </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="coinBubbleValue">-</div>
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="coinBubbleDesc">نسبت قیمت سکه به طلای ۱۸</div>
+<div class="mt-3 h-1.5 w-full bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="coinBubbleBar" style="width:0%"></div>
+</div>
+<div class="flex justify-between text-xs text-gray-500 mt-1">
+<span>ارزان (&lt;9.5)</span>
+<span>متعادل</span>
+<span>گران (&gt;11.5)</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    ارزش واقعی دلار
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400" id="usdRealBadge">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای ارزش واقعی دلار" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> با استفاده از قیمت درهم امارات، ارزش واقعی دلار را حساب می‌کند.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">درهم * ۳.۶۷۱۹</span>
+<br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">چطور بخوانیم:</strong>
+<br/>• اگر قیمت بازار پایین‌تر از این عدد باشد = دلار ارزان است
+                                <br/>• اگر قیمت بازار بالاتر باشد = دلار گران است
+                            
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="usdRealValue">-</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">بر اساس درهم امارات</div>
+<div class="mt-2 flex items-center gap-2 text-sm bg-gray-50 dark:bg-gray-700 rounded-lg px-3 py-1.5">
+<span class="text-gray-500 dark:text-gray-400">نرخ بازار:</span>
+<span class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="usdMarketValue">-</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    ارزش واقعی طلا ۱۸
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400" id="goldRealBadge">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای ارزش واقعی طلا ۱۸" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> قیمت تئوریک طلای ۱۸ بر اساس دلار و اونس جهانی.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">((دلار * اونس) / ۹.۵۷) / ۴.۳۳۱۸</span>
+<br/>اگر این عدد از قیمت بازار بالاتر باشد، طلا در بازار ایران ارزان‌تر از ارزش واقعی است.
+                            
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="goldRealValue">-</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">قیمت تئوریک طلای ۱۸</div>
+<div class="mt-2 flex items-center gap-2 text-sm bg-gray-50 dark:bg-gray-700 rounded-lg px-3 py-1.5">
+<span class="text-gray-500 dark:text-gray-400">قیمت بازار:</span>
+<span class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="goldMarketValue">-</span>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    سکه در برابر مثقال
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400" id="mithqalBadge">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای سکه در برابر مثقال" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> مثقال و سکه هر دو طلا هستند. این بخش نشان می‌دهد کدام‌یک ارزان‌تر است.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول معادل مثقال:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">مثقال * ۲.۲۵۳</span>
+<br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">اسپرد =</strong> قیمت سکه منهای معادل مثقال
+                                <br/>• اسپرد کم = طلا بفروش، سکه بخر
+                                <br/>• اسپرد زیاد = سکه بفروش، طلا بخر
+                            
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="grid grid-cols-2 gap-2 mb-2">
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<div class="text-xs text-gray-500">ارزش مثقال معادل</div>
+<div class="font-bold text-gray-800 dark:text-white" id="mithqalCalcValue">-</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<div class="text-xs text-gray-500">اختلاف (اسپرد)</div>
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="mithqalSpreadValue">-</div>
+</div>
+</div>
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="mithqalDesc">مقایسه قیمت سکه با معادل مثقالی</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    محاسبه عیار از اونس
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+                None
 
-            <!-- USD Real Value -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">ارزش واقعی دلار</span>
-                    <div class="flex items-center gap-2">
-                        <span id="usdRealBadge" class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">-</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> با استفاده از قیمت درهم امارات، ارزش واقعی دلار را حساب می‌کند.
-                                <br><strong>فرمول:</strong>
-                                <span class="tooltip-formula">درهم * ۳.۶۷۱۹</span>
-                                <br><strong>چطور بخوانیم:</strong>
-                                <br>• اگر قیمت بازار پایین‌تر از این عدد باشد = دلار ارزان است
-                                <br>• اگر قیمت بازار بالاتر باشد = دلار گران است
-                            </div>
+                <div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای محاسبه عیار از اونس" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> تبدیل قیمت اونس جهانی به طلای خالص ۲۴ و ۱۸ عیار.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">طلای ۲۴:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">(دلار * اونس) / ۳۱.۱۰۳</span>
+<br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">طلای ۱۸:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">طلای ۲۴ * ۰.۷۵</span>
+<br/>این عددها نشان می‌دهند هر گرم طلا در ایران باید چقدر باشد.
+                            
                         </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="usdRealValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">بر اساس درهم امارات</div>
-                <div class="mt-2 flex items-center gap-2 text-sm bg-gray-50 dark:bg-gray-700 rounded-lg px-3 py-1.5">
-                    <span class="text-gray-500 dark:text-gray-400">نرخ بازار:</span>
-                    <span id="usdMarketValue" class="font-bold text-gray-800 dark:text-gray-200">-</span>
-                </div>
-            </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="grid grid-cols-2 gap-2 mb-2">
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<div class="text-xs text-gray-500">طلای ۲۴ (خالص)</div>
+<div class="font-bold text-gray-800 dark:text-white" id="gold24Value">-</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<div class="text-xs text-gray-500">طلای ۱۸</div>
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="gold18CalcValue">-</div>
+</div>
+</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">هر گرم طلا بر اساس اونس جهانی</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    فرمول‌های جایگزین طلا
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="font-bold text-gray-800 dark:text-white" id="goldAlt1">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای فرمول‌های جایگزین طلا" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> برخی فعالان بازار از مقسوم‌های متفاوتی برای تبدیل اونس به طلای ایران استفاده می‌کنند.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">Alt 1:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">(دلار * اونس) / ۴۱.۴۷</span>
+<br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">Alt 2:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">(دلار * اونس) / ۴۱.۴۵۶۲</span>
+<br/>مقایسه این اعداد با قیمت بازار می‌تواند جالب باشد.
+                            
+                        </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="space-y-2">
+<div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<span class="text-xs text-gray-500">Alt 1 (div41.47)</span>
+<span class="font-bold text-gray-800 dark:text-white" id="goldAlt1">-</span>
+</div>
+<div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
+<span class="text-xs text-gray-500">Alt 2 (div41.4562)</span>
+<span class="font-bold text-gray-800 dark:text-white" id="goldAlt2">-</span>
+</div>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    پیش‌بینی ۳ روزه طلا
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+                None
 
-            <!-- Gold Real Value -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">ارزش واقعی طلا ۱۸</span>
-                    <div class="flex items-center gap-2">
-                        <span id="goldRealBadge" class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">-</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> قیمت تئوریک طلای ۱۸ بر اساس دلار و اونس جهانی.
-                                <br><strong>فرمول:</strong>
-                                <span class="tooltip-formula">((دلار * اونس) / ۹.۵۷) / ۴.۳۳۱۸</span>
-                                <br>اگر این عدد از قیمت بازار بالاتر باشد، طلا در بازار ایران ارزان‌تر از ارزش واقعی است.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="goldRealValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">قیمت تئوریک طلای ۱۸</div>
-                <div class="mt-2 flex items-center gap-2 text-sm bg-gray-50 dark:bg-gray-700 rounded-lg px-3 py-1.5">
-                    <span class="text-gray-500 dark:text-gray-400">قیمت بازار:</span>
-                    <span id="goldMarketValue" class="font-bold text-gray-800 dark:text-gray-200">-</span>
-                </div>
-            </div>
-
-            <!-- Coin vs Mithqal -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">سکه در برابر مثقال</span>
-                    <div class="flex items-center gap-2">
-                        <span id="mithqalBadge" class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">-</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> مثقال و سکه هر دو طلا هستند. این بخش نشان می‌دهد کدام‌یک ارزان‌تر است.
-                                <br><strong>فرمول معادل مثقال:</strong>
-                                <span class="tooltip-formula">مثقال * ۲.۲۵۳</span>
-                                <br><strong>اسپرد =</strong> قیمت سکه منهای معادل مثقال
-                                <br>• اسپرد کم = طلا بفروش، سکه بخر
-                                <br>• اسپرد زیاد = سکه بفروش، طلا بخر
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2 mb-2">
-                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <div class="text-xs text-gray-500">ارزش مثقال معادل</div>
-                        <div id="mithqalCalcValue" class="font-bold text-gray-800 dark:text-white">-</div>
-                    </div>
-                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <div class="text-xs text-gray-500">اختلاف (اسپرد)</div>
-                        <div id="mithqalSpreadValue" class="font-bold text-gray-800 dark:text-white">-</div>
-                    </div>
-                </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400" id="mithqalDesc">مقایسه قیمت سکه با معادل مثقالی</div>
-            </div>
-
-            <!-- Gold 24/18 Calculation -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">محاسبه عیار از اونس</span>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">ریاضی</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> تبدیل قیمت اونس جهانی به طلای خالص ۲۴ و ۱۸ عیار.
-                                <br><strong>طلای ۲۴:</strong>
-                                <span class="tooltip-formula">(دلار * اونس) / ۳۱.۱۰۳</span>
-                                <br><strong>طلای ۱۸:</strong>
-                                <span class="tooltip-formula">طلای ۲۴ * ۰.۷۵</span>
-                                <br>این عددها نشان می‌دهند هر گرم طلا در ایران باید چقدر باشد.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2 mb-2">
-                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <div class="text-xs text-gray-500">طلای ۲۴ (خالص)</div>
-                        <div id="gold24Value" class="font-bold text-gray-800 dark:text-white">-</div>
-                    </div>
-                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <div class="text-xs text-gray-500">طلای ۱۸</div>
-                        <div id="gold18CalcValue" class="font-bold text-gray-800 dark:text-white">-</div>
-                    </div>
-                </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">هر گرم طلا بر اساس اونس جهانی</div>
-            </div>
-
-            <!-- Gold Alternative -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">فرمول‌های جایگزین طلا</span>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">آزمایشی</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> برخی فعالان بازار از مقسوم‌های متفاوتی برای تبدیل اونس به طلای ایران استفاده می‌کنند.
-                                <br><strong>Alt 1:</strong>
-                                <span class="tooltip-formula">(دلار * اونس) / ۴۱.۴۷</span>
-                                <br><strong>Alt 2:</strong>
-                                <span class="tooltip-formula">(دلار * اونس) / ۴۱.۴۵۶۲</span>
-                                <br>مقایسه این اعداد با قیمت بازار می‌تواند جالب باشد.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="space-y-2">
-                    <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <span class="text-xs text-gray-500">Alt 1 (div41.47)</span>
-                        <span id="goldAlt1" class="font-bold text-gray-800 dark:text-white">-</span>
-                    </div>
-                    <div class="flex justify-between items-center bg-gray-50 dark:bg-gray-700 rounded-lg p-2">
-                        <span class="text-xs text-gray-500">Alt 2 (div41.4562)</span>
-                        <span id="goldAlt2" class="font-bold text-gray-800 dark:text-white">-</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Gold Forecast 3 Day -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">پیش‌بینی ۳ روزه طلا</span>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-amber-500">پیش‌بینی</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> برآورد قیمت طلای ۱۸ در ایران با استفاده از قیمت طلا در امارات.
-                                <br><strong>فرمول:</strong>
-                                <span class="tooltip-formula">(دلار / ۳.۶۷) * طلای ۱۸ امارات</span>
-                                <br>این عدد فقط یک برآورد ریاضی است و نباید به تنهایی برای تصمیم‌گیری استفاده شود.
-                                <br><span class="text-amber-300">⚠️ توصیه مالی نیست.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="goldForecastValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">برآورد از طریق امارات</div>
-                <div class="mt-2 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg p-2 flex items-center gap-1">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>
+                <div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای پیش‌بینی ۳ روزه طلا" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> برآورد قیمت طلای ۱۸ در ایران با استفاده از قیمت طلا در امارات.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">(دلار / ۳.۶۷) * طلای ۱۸ امارات</span>
+<br/>این عدد فقط یک برآورد ریاضی است و نباید به تنهایی برای تصمیم‌گیری استفاده شود.
+                                <br/><span class="text-amber-300">⚠️ توصیه مالی نیست.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="goldForecastValue">-</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">برآورد از طریق امارات</div>
+<div class="mt-2 text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20 rounded-lg p-2 flex items-center gap-1">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                     فقط برآورد ریاضی — توصیه مالی نیست.
                 </div>
-            </div>
-
-            <!-- FZAR Analysis -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">تحلیل FZAR</span>
-                    <div class="flex items-center gap-2">
-                        <span id="fzarBadge" class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">-</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> نرخ تغییرات بازار در بازه صبح (۹ تا ۱۰) که معمولاً جهت روز را نشان می‌دهد.
-                                <br><strong>پنجره زمانی:</strong> ۹:۰۰ تا ۱۰:۰۰ صبح
-                                <br><strong>تفسیر:</strong>
-                                <br>• >= +۱.۵٪: احتمال صعود طلا در روز
-                                <br>• <= -۱٪: احتمال نزول طلا
-                                <br>• بین این دو: روند مشخص نیست
-                            </div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    تحلیل FZAR
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+<span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400" id="fzarBadge">-</span>
+<div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای تحلیل FZAR" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> نرخ تغییرات بازار در بازه صبح (۹ تا ۱۰) که معمولاً جهت روز را نشان می‌دهد.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">پنجره زمانی:</strong> ۹:۰۰ تا ۱۰:۰۰ صبح
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">تفسیر:</strong>
+<br/>• &gt;= +۱.۵٪: احتمال صعود طلا در روز
+                                <br/>• &lt;= -۱٪: احتمال نزول طلا
+                                <br/>• بین این دو: روند مشخص نیست
+                            
                         </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="fzarValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">تغییرات صبح ۹ تا ۱۰</div>
-                <div class="mt-3 grid grid-cols-3 gap-1 text-xs text-center">
-                    <div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded p-1">>=+۱.۵٪ صعود</div>
-                    <div class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded p-1">بین -۱ تا +۱.۵٪</div>
-                    <div class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded p-1"><=-۱٪ نزول</div>
-                </div>
-            </div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="fzarValue">-</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">تغییرات صبح ۹ تا ۱۰</div>
+<div class="mt-3 grid grid-cols-3 gap-1 text-xs text-center">
+<div class="bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded p-1">&gt;=+۱.۵٪ صعود</div>
+<div class="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded p-1">بین -۱ تا +۱.۵٪</div>
+<div class="bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 rounded p-1">&lt;=-۱٪ نزول</div>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-100 dark:border-gray-700/60 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm z-10 hover:z-50 card-hover">
+<div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-amber-500/0 to-orange-500/0 group-hover:from-amber-500/5 group-hover:to-orange-500/5 transition-colors duration-500 pointer-events-none"></div>
+<div class="flex items-start justify-between mb-4 relative z-20">
+<div class="flex items-center gap-2.5">
+<div class="p-1.5 bg-gray-50 dark:bg-gray-700/50 rounded-lg text-gray-500 dark:text-gray-400 group-hover:text-amber-500 group-hover:bg-amber-50 dark:group-hover:bg-amber-500/10 transition-colors">
+<svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-sm font-bold text-gray-800 dark:text-gray-200 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                    قیمت طلای ۱۸ ساخت
+                </h3>
+</div>
+<div class="flex items-center gap-2">
+<!-- Keep the exact original badge -->
+                None
 
-            <!-- Jewelry Gold -->
-            <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5 card-hover fade-in shadow-md">
-                <div class="flex items-center justify-between mb-3">
-                    <span class="text-sm font-bold text-gray-700 dark:text-gray-300">قیمت طلای ۱۸ ساخت</span>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-1 rounded-md text-xs font-bold text-white bg-gray-400">مصنوعات</span>
-                        <div class="info-tooltip">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                            <div class="tooltip-box">
-                                <strong>این چیست؟</strong> قیمت طلای ساخت (مثل النگو یا گردنبند) که معمولاً عیار آن ۷۴۰ است نه ۷۵۰.
-                                <br><strong>فرمول:</strong>
-                                <span class="tooltip-formula">(وزن * ۷۴۰ / ۷۵۰) * قیمت طلای ۱۸</span>
-                                <br>برای محاسبه، وزن مصنوع را در فیلد اختیاری وارد کنید.
-                            </div>
+                <div class="info-tooltip group/tooltip relative">
+<button aria-label="راهنمای قیمت طلای ۱۸ ساخت" class="text-gray-400 hover:text-amber-500 transition-colors focus:outline-none touch-target-expand" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 md:w-72 bg-gray-800 dark:bg-gray-900 border border-gray-700 dark:border-gray-600 text-gray-200 rounded-xl p-4 shadow-2xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-300 origin-bottom transform scale-95 group-hover/tooltip:scale-100 z-[9999] pointer-events-none text-right">
+<div class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-gray-800 dark:bg-gray-900 border-b border-r border-gray-700 dark:border-gray-600 rotate-45"></div>
+<div class="relative z-10 text-xs leading-relaxed space-y-1">
+<strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">این چیست؟</strong> قیمت طلای ساخت (مثل النگو یا گردنبند) که معمولاً عیار آن ۷۴۰ است نه ۷۵۰.
+                                <br/><strong class="text-amber-400 block mt-2 mb-1 text-[11px] uppercase tracking-wider">فرمول:</strong>
+<span class="block mt-1 font-mono text-left ltr bg-gray-900/50 dark:bg-black/50 p-1.5 rounded text-amber-300 text-xs border border-gray-700/50 shadow-inner">(وزن * ۷۴۰ / ۷۵۰) * قیمت طلای ۱۸</span>
+<br/>برای محاسبه، وزن مصنوع را در فیلد اختیاری وارد کنید.
+                            
                         </div>
-                    </div>
-                </div>
-                <div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="jewelryValue">-</div>
-                <div class="text-xs text-gray-500 dark:text-gray-400">طلای ساخت (عیار ۷۴۰)</div>
-                <div class="mt-2 text-xs text-gray-400 bg-gray-50 dark:bg-gray-700 rounded-lg px-3 py-1.5" id="jewelryWeightDisplay">وزن وارد نشده</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Summary Panel -->
-    <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow-md">
-        <h2 class="font-bold text-lg mb-3 flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+</div>
+</div>
+</div>
+</div>
+<div class="relative z-10">
+<div class="text-2xl font-bold text-gray-900 dark:text-white mb-1" id="jewelryValue">-</div>
+<div class="text-xs text-gray-500 dark:text-gray-400">طلای ساخت (عیار ۷۴۰)</div>
+<div class="text-[11px] text-gray-500 dark:text-gray-400 font-medium" id="jewelryWeightDisplay">وزن وارد نشده</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Panel -->
+<div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow-md">
+<h2 class="font-bold text-lg mb-3 flex items-center gap-2">
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             خلاصه وضعیت برای تصمیم‌گیری
         </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                <div class="text-gray-500 dark:text-gray-400 mb-2 font-semibold">وضعیت حباب‌ها (گران یا ارزان؟)</div>
-                <ul id="bubbleSummary" class="space-y-1.5 text-gray-800 dark:text-gray-200">
-                    <li class="flex items-center gap-2">• سکه: <span class="font-bold" id="summaryCoin">-</span></li>
-                    <li class="flex items-center gap-2">• طلا: <span class="font-bold" id="summaryGold">-</span></li>
-                    <li class="flex items-center gap-2">• دلار: <span class="font-bold" id="summaryUsd">-</span></li>
-                </ul>
-            </div>
-            <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                <div class="text-gray-500 dark:text-gray-400 mb-2 font-semibold">توصیه‌های ساده</div>
-                <ul id="recommendationsList" class="space-y-1.5 text-gray-800 dark:text-gray-200">
-                    <li>• در انتظار محاسبه</li>
-                </ul>
-            </div>
-        </div>
-    </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+<div class="text-gray-500 dark:text-gray-400 mb-2 font-semibold">وضعیت حباب‌ها (گران یا ارزان؟)</div>
+<ul class="space-y-1.5 text-gray-800 dark:text-gray-200" id="bubbleSummary">
+<li class="flex items-center gap-2">• سکه: <span class="font-bold" id="summaryCoin">-</span></li>
+<li class="flex items-center gap-2">• طلا: <span class="font-bold" id="summaryGold">-</span></li>
+<li class="flex items-center gap-2">• دلار: <span class="font-bold" id="summaryUsd">-</span></li>
+</ul>
+</div>
+<div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+<div class="text-gray-500 dark:text-gray-400 mb-2 font-semibold">توصیه‌های ساده</div>
+<ul class="space-y-1.5 text-gray-800 dark:text-gray-200" id="recommendationsList">
+<li>• در انتظار محاسبه</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
-
 <!-- History Panel -->
 <section class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow-md">
-    <div class="flex items-center justify-between mb-4">
-        <h2 class="font-bold text-lg flex items-center gap-2">
-            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-bold text-lg flex items-center gap-2">
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
             تاریخچه تحلیل‌ها
         </h2>
-        <div class="flex items-center gap-2">
-            <button onclick="exportHistoryToExcel()" class="btn-secondary text-sm" type="button">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+<div class="flex items-center gap-2">
+<button class="btn-secondary text-sm" onclick="exportHistoryToExcel()" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
                 خروجی اکسل تاریخچه
             </button>
-            <button onclick="clearHistory()" class="btn-danger text-sm" type="button">پاک کردن</button>
-        </div>
-    </div>
-    <div class="overflow-x-auto">
-        <table class="w-full text-sm text-right">
-            <thead class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                <tr>
-                    <th class="px-4 py-2 rounded-r-lg">تاریخ و ساعت</th>
-                    <th class="px-4 py-2">سکه</th>
-                    <th class="px-4 py-2">طلای ۱۸</th>
-                    <th class="px-4 py-2">دلار</th>
-                    <th class="px-4 py-2">سیگنال</th>
-                    <th class="px-4 py-2 rounded-l-lg">اطمینان</th>
-                </tr>
-            </thead>
-            <tbody id="historyTableBody" class="divide-y divide-gray-200 dark:divide-gray-700">
-                <tr><td colspan="6" class="px-4 py-6 text-center text-gray-500">تاریخچه‌ای موجود نیست</td></tr>
-            </tbody>
-        </table>
-    </div>
+<button class="btn-danger text-sm" onclick="clearHistory()" type="button">پاک کردن</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-right">
+<thead class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+<tr>
+<th class="px-4 py-2 rounded-r-lg">تاریخ و ساعت</th>
+<th class="px-4 py-2">سکه</th>
+<th class="px-4 py-2">طلای ۱۸</th>
+<th class="px-4 py-2">دلار</th>
+<th class="px-4 py-2">سیگنال</th>
+<th class="px-4 py-2 rounded-l-lg">اطمینان</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200 dark:divide-gray-700" id="historyTableBody">
+<tr><td class="px-4 py-6 text-center text-gray-500" colspan="6">تاریخچه‌ای موجود نیست</td></tr>
+</tbody>
+</table>
+</div>
 </section>
-
 <!-- Settings Panel -->
 <section class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-5 shadow-md">
-    <h2 class="font-bold text-lg mb-4 flex items-center gap-2">
-        <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+<h2 class="font-bold text-lg mb-4 flex items-center gap-2">
+<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
         تنظیمات
     </h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-        <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-            <span class="text-gray-700 dark:text-gray-300">حالت تاریک</span>
-            <button onclick="toggleTheme()" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-300 dark:bg-amber-600 transition-colors" type="button">
-                <span class="translate-x-6 dark:translate-x-1 inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-            </button>
-        </div>
-        <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-            <span class="text-gray-700 dark:text-gray-300">ذخیره خودکار داده‌ها</span>
-            <button onclick="toggleAutoSave()" id="autoSaveBtn" class="relative inline-flex h-6 w-11 items-center rounded-full bg-amber-600 transition-colors" type="button">
-                <span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-            </button>
-        </div>
-        <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-            <span class="text-gray-700 dark:text-gray-300">ذخیره داده‌ها (JSON)</span>
-            <button onclick="exportData()" class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-md text-xs font-bold transition-colors" type="button">دانلود</button>
-        </div>
-
-        <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-            <span class="text-gray-700 dark:text-gray-300">ارسال تاریخچه به گوگل شیت</span>
-            <button id="btnSendToSheet" onclick="sendToGoogleSheet()" class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded-md text-xs font-bold transition-colors duration-300 w-28 text-center" type="button">ارسال به شیت</button>
-        </div>
-        <div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
-            <span class="text-gray-700 dark:text-gray-300">پاک کردن همه داده‌ها</span>
-            <button onclick="clearAllData()" class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded-md text-xs font-bold transition-colors" type="button">پاک کردن</button>
-        </div>
-    </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+<div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+<span class="text-gray-700 dark:text-gray-300">حالت تاریک</span>
+<button aria-label="تغییر وضعیت" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-300 dark:bg-amber-600 transition-colors touch-target-expand" onclick="toggleTheme()" type="button">
+<span class="translate-x-6 dark:translate-x-1 inline-block h-4 w-4 transform rounded-full bg-white transition-transform dark:bg-gray-200"></span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+<span class="text-gray-700 dark:text-gray-300">ذخیره خودکار داده‌ها</span>
+<button aria-label="تغییر وضعیت" class="relative inline-flex h-6 w-11 items-center rounded-full bg-amber-600 transition-colors touch-target-expand" id="autoSaveBtn" onclick="toggleAutoSave()" type="button">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-white transition-transform dark:bg-gray-200"></span>
+</button>
+</div>
+<div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+<span class="text-gray-700 dark:text-gray-300">ذخیره داده‌ها (JSON)</span>
+<button class="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded-md text-xs font-bold transition-colors" onclick="exportData()" type="button">دانلود</button>
+</div>
+<div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+<span class="text-gray-700 dark:text-gray-300">ارسال تاریخچه به گوگل شیت</span>
+<button class="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded-md text-xs font-bold transition-colors duration-300 w-28 text-center" id="btnSendToSheet" onclick="sendToGoogleSheet()" type="button">ارسال به شیت</button>
+</div>
+<div class="flex items-center justify-between bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+<span class="text-gray-700 dark:text-gray-300">پاک کردن همه داده‌ها</span>
+<button class="px-3 py-1 bg-red-500 hover:bg-red-600 text-white rounded-md text-xs font-bold transition-colors" onclick="clearAllData()" type="button">پاک کردن</button>
+</div>
+</div>
 </section>
 </main>
-
 <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-gray-500 dark:text-gray-400">
 <p>⚠️ این ابزار صرفاً برای محاسبات ریاضی و تحلیل داده طراحی شده و توصیه مالی یا سرمایه‌گذاری نیست.</p>
-<p class="mt-1">نسخه ۱.۰ | AI Gold & Currency Trading Assistant</p>
+<p class="mt-1">نسخه ۱.۰ | AI Gold &amp; Currency Trading Assistant</p>
 </footer>
-
 <script>
 // Toast
 function showToast(message) {
@@ -1435,7 +1687,6 @@ window.addEventListener('DOMContentLoaded', () => {
     if (dateDisplay) dateDisplay.textContent = getPersianDate();
 });
 </script>
-
 <!-- اسکریپت جایگذاری هوشمند قیمت‌ها -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1570,7 +1821,6 @@ async function sendToGoogleSheet() {
 }
 
 </script>
-
 <script>
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -1580,7 +1830,6 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
-
 <script>
 const CUSTOM_SOURCES_KEY = 'customPriceSources';
 
@@ -1631,7 +1880,6 @@ document.addEventListener('DOMContentLoaded', function () {
     loadCustomPriceSources();
 });
 </script>
-
 <script>
 (function(){
   const orig = window.addCustomPriceSource;
@@ -1671,6 +1919,70 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
-</body>
+<script>
+// --- پچ جاوااسکریپت برای مدیریت بخش "چه باید کرد؟" ---
+const originalCalculateAll = calculateAll;
+calculateAll = function() {
+    originalCalculateAll();
 
+    setTimeout(() => {
+        try {
+            const finalSignalEl = document.getElementById('finalSignalText');
+            if (!finalSignalEl) return;
+
+            const signalText = finalSignalEl.innerText || finalSignalEl.textContent;
+            const actionContainer = document.getElementById('actionPlanContainer');
+            const actionText = document.getElementById('actionPlanText');
+            const actionTitle = document.getElementById('actionPlanTitleColor');
+            const actionBar = document.getElementById('actionPlanBarColor');
+            const signalPulse = document.getElementById('signalPulse');
+
+            if (!actionContainer || !signalText || signalText.includes("در انتظار")) return;
+
+            actionContainer.classList.remove('hidden');
+            if(actionTitle) actionTitle.className = "text-xs font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5";
+            if(actionBar) actionBar.className = "absolute top-0 right-0 w-1 h-full rounded-r-xl";
+            if(signalPulse) signalPulse.classList.remove('hidden');
+
+            if (signalText.includes("خرید")) {
+                actionTitle.classList.add("text-emerald-400");
+                actionBar.classList.add("bg-emerald-500");
+                actionContainer.className = "bg-emerald-500/10 rounded-xl p-4 border border-emerald-500/20 relative overflow-hidden";
+                actionText.innerHTML = `
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>ورود پلکانی:</strong> بخشی از سرمایه ریالی خود را اکنون به طلا/سکه تبدیل کنید.</li>
+                        <li><strong>نوع خرید:</strong> با توجه به حباب، طلای آب‌شده یا سکه‌های کم‌حباب‌تر اولویت دارند.</li>
+                        <li><strong>هدف:</strong> نگهداری میان‌مدت جهت حفظ ارزش پول در برابر تورم.</li>
+                    </ul>`;
+            } 
+            else if (signalText.includes("فروش")) {
+                actionTitle.classList.add("text-rose-400");
+                actionBar.classList.add("bg-rose-500");
+                actionContainer.className = "bg-rose-500/10 rounded-xl p-4 border border-rose-500/20 relative overflow-hidden";
+                actionText.innerHTML = `
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>سیو سود:</strong> اگر در سود هستید، می‌توانید بخشی از دارایی خود را بفروشید.</li>
+                        <li><strong>پرهیز از خرید:</strong> در این نقاط به هیچ وجه خرید جدید پیشنهاد نمی‌شود.</li>
+                        <li><strong>انتظار:</strong> منتظر اصلاح قیمت و ورود در کف‌های پایین‌تر بمانید.</li>
+                    </ul>`;
+            }
+            else {
+                // پیش‌فرض برای حالت نگهداری، خنثی، صبر و هر حالت نامشخص دیگر
+                actionTitle.classList.add("text-amber-400");
+                actionBar.classList.add("bg-amber-500");
+                actionContainer.className = "bg-amber-500/10 rounded-xl p-4 border border-amber-500/20 relative overflow-hidden";
+                actionText.innerHTML = `
+                    <ul class="list-disc list-inside space-y-1.5 pr-2">
+                        <li><strong>نظاره‌گر باشید:</strong> بازار روند مشخصی ندارد یا سیگنال‌ها متناقض هستند.</li>
+                        <li><strong>عدم تغییر سبد:</strong> اگر طلا دارید فعلاً نگه دارید، اگر ریال دارید خرید جدید نزنید.</li>
+                        <li><strong>بررسی مجدد:</strong> فردا یا پس از تغییرات قیمتی مجدداً وضعیت را بررسی کنید.</li>
+                    </ul>`;
+            }
+        } catch (err) {
+            console.error("Action Plan Patch Error:", err);
+        }
+    }, 200);
+};
+</script>
+</body>
 </html>
